@@ -1,0 +1,83 @@
+{
+  "content": [
+    {
+      "widgetName": "raShowcase",
+      "type": "roll",
+      "blocks": [
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_01.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_01.jpg",
+            "alt": "Нержавеющий крепёж DAPRYAMI",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "widthMobile": 1440,
+            "heightMobile": 720
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_02.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_02.jpg",
+            "alt": "Нержавеющая сталь A2",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "widthMobile": 1440,
+            "heightMobile": 720
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_03.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_03.jpg",
+            "alt": "Преимущества крепежа",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "widthMobile": 1440,
+            "heightMobile": 720
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_04.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_04.jpg",
+            "alt": "Качество в деталях",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "widthMobile": 1440,
+            "heightMobile": 720
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_05.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_05.jpg",
+            "alt": "Сферы применения",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "widthMobile": 1440,
+            "heightMobile": 720
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_06.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/dapryami/ozon/stainless-a2-v3/block_06.jpg",
+            "alt": "Как подобрать крепёж",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "widthMobile": 1440,
+            "heightMobile": 720
+          }
+        }
+      ]
+    }
+  ],
+  "version": 0.3
+}
