@@ -80,7 +80,8 @@ jobs:
           mkdir -p "Оля/downloads"
           cp "$RUNNER_TEMP/budget-dist/"* "Оля/downloads/"
           (cd "Оля/downloads" && sha256sum *5.2*.apk *5.2*.exe > SHA256SUMS-5.2.txt)
-          git add "Оля/downloads" "Оля/dish-photos.json" "Оля/dish-photos"
+          git add "Оля/downloads" "Оля/dish-photos.json"
+          if find "Оля/dish-photos" -type f -print -quit | grep -q .; then git add "Оля/dish-photos"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --cached --quiet; then
