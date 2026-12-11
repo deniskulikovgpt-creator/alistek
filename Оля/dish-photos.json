@@ -1,1 +1,66 @@
-{}
+{
+  "Овсянка с яблоком": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Apple_oatmeal.jpg/250px-Apple_oatmeal.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_oatmeal.jpg",
+    "author": "Shisma",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "dish-photos/curated-2.jpg"
+  },
+  "Омлет с овощами": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Omelette_with_butter_and_tomatoes.jpg/330px-Omelette_with_butter_and_tomatoes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Omelette_with_butter_and_tomatoes.jpg",
+    "author": "Paul Goyette",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "file": "dish-photos/curated-7.jpg"
+  },
+  "Чечевичный суп": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Lentil_Soup.jpg/250px-Lentil_Soup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lentil_Soup.jpg",
+    "author": "Serine Ben Brahim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "dish-photos/curated-3.jpg"
+  },
+  "Борщ": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Ukrainian_Borscht.jpg/330px-Ukrainian_Borscht.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukrainian_Borscht.jpg",
+    "author": "Bearas",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "file": "dish-photos/curated-1.jpg"
+  },
+  "Сырники": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ukrainian_syrnyky.jpg/330px-Ukrainian_syrnyky.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukrainian_syrnyky.jpg",
+    "author": "Evil linnka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "dish-photos/curated-0.jpg"
+  },
+  "Винегрет": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/%D0%92%D0%B8%D0%BD%D0%B5%D0%B3%D1%80%D0%B5%D1%82_04.jpg/250px-%D0%92%D0%B8%D0%BD%D0%B5%D0%B3%D1%80%D0%B5%D1%82_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%BD%D0%B5%D0%B3%D1%80%D0%B5%D1%82_04.jpg",
+    "author": "Pannet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "dish-photos/curated-4.jpg"
+  },
+  "Омлет и хлеб": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/BREAD_OMELETTE.jpg/250px-BREAD_OMELETTE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BREAD_OMELETTE.jpg",
+    "author": "Balaji2291",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "dish-photos/curated-5.jpg"
+  },
+  "Фаршированные перцы": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Stuffed_peppers_-_a_Greek_recipe.jpg/330px-Stuffed_peppers_-_a_Greek_recipe.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Stuffed_peppers_-_a_Greek_recipe.jpg",
+    "author": "G-Lignum",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "dish-photos/curated-6.jpg"
+  }
+}
