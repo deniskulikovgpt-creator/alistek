@@ -1,0 +1,8 @@
+{
+  "appId": "ru.moybudget.app",
+  "appName": "Мой бюджет",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
