@@ -11,6 +11,12 @@ import java.io.InputStream;
 import java.io.ByteArrayOutputStream;
 @CapacitorPlugin(name="BudgetShare")
 public class BudgetSharePlugin extends Plugin {
+ @PluginMethod public void openExternal(PluginCall call) {
+  String url=call.getString("url","");
+  try { Uri uri=Uri.parse(url); if(!"https".equalsIgnoreCase(uri.getScheme())&&!"http".equalsIgnoreCase(uri.getScheme())){call.reject("Недопустимая ссылка");return;}
+   getActivity().runOnUiThread(()->{try{getActivity().startActivity(new Intent(Intent.ACTION_VIEW,uri));call.resolve();}catch(Exception e){call.reject("Не удалось открыть ссылку");}});
+  } catch(Exception e){call.reject("Недопустимая ссылка");}
+ }
  @PluginMethod public void take(PluginCall call) {
   getActivity().runOnUiThread(() -> {
    JSObject out=new JSObject(); Intent i=getActivity().getIntent();

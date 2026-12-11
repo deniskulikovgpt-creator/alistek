@@ -1,20 +1,25 @@
-name: Moy Budget - Android APK
+name: Moy Budget - Android APK and Windows
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - 'Оля/**'
+      - 'Оля/index.html'
+      - 'Оля/android/**'
+      - 'Оля/windows/**'
+      - 'Оля/sw.js'
+      - 'Оля/manifest.webmanifest'
+      - 'Оля/test-ui.cjs'
       - '.github/workflows/moy-budget-android.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: moy-budget-android
   cancel-in-progress: true
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +29,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Syntax check and browser UI tests
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/budget-ui"
+          cp "Оля/test-ui.cjs" "$RUNNER_TEMP/budget-ui/"
+          cd "$RUNNER_TEMP/budget-ui"
+          npm install --no-audit --no-fund playwright
+          npx playwright install chromium
+          BUDGET_HTML="$GITHUB_WORKSPACE/Оля/index.html" node test-ui.cjs
       - name: Use preinstalled Android SDK 36
         shell: bash
         run: |
@@ -37,9 +51,34 @@ jobs:
       - name: Build debug APK
         working-directory: 'Оля/android'
         run: node build-android.cjs
+      - name: Verify APK and build Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/budget-dist" "Оля/windows/web"
+          cp "Оля/android/OUTPUT/MoyBudget-5.1-Android.apk" "$RUNNER_TEMP/budget-dist/"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$RUNNER_TEMP/budget-dist/MoyBudget-5.1-Android.apk"
+          cp Оля/{index.html,manifest.webmanifest,sw.js,icon192.png,icon512.png} "Оля/windows/web/"
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/budget-dist/MoyBudget-5.1-Windows.exe" "Оля/windows/main.go"
+          rm -r "Оля/windows/web"
+          file "$RUNNER_TEMP/budget-dist/"*
       - uses: actions/upload-artifact@v4
         with:
-          name: MoyBudget-5-Android
-          path: 'Оля/android/OUTPUT/MoyBudget-5.0-Android.apk'
+          name: MoyBudget-5.1-installers
+          path: ${{ runner.temp }}/budget-dist
           if-no-files-found: error
-          retention-days: 30
+      - name: Publish installers in Оля
+        shell: bash
+        run: |
+          set -euo pipefail
+          git pull --ff-only origin main
+          mkdir -p "Оля/downloads"
+          cp "$RUNNER_TEMP/budget-dist/"* "Оля/downloads/"
+          (cd "Оля/downloads" && sha256sum *5.1*.apk *5.1*.exe > SHA256SUMS-5.1.txt)
+          git add "Оля/downloads"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified Moy Budget 5.1 installers [skip ci]"
+            git push origin HEAD:main
+          fi
