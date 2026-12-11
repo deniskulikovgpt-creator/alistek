@@ -1,0 +1,53 @@
+name: Moy Budget - permanent downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/moy-budget-downloads.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: moy-budget-downloads
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified Android build
+        uses: actions/download-artifact@v4
+        with:
+          name: MoyBudget-5-Android
+          run-id: 48848824875
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/budget-apk
+      - name: Verify APK and build Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/budget-dist" "Оля/windows/web"
+          cp "$RUNNER_TEMP/budget-apk/MoyBudget-5.0-Android.apk" "$RUNNER_TEMP/budget-dist/"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          "$SDK/build-tools/36.0.0/apksigner" verify --verbose "$RUNNER_TEMP/budget-dist/MoyBudget-5.0-Android.apk"
+          cp Оля/{index.html,manifest.webmanifest,sw.js,icon192.png,icon512.png} "Оля/windows/web/"
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/budget-dist/MoyBudget-5.0-Windows.exe" "Оля/windows/main.go"
+          file "$RUNNER_TEMP/budget-dist/"*
+          rm -r "Оля/windows/web"
+      - name: Save installers in Оля
+        shell: bash
+        run: |
+          set -euo pipefail
+          git pull --ff-only origin main
+          mkdir -p "Оля/downloads"
+          cp "$RUNNER_TEMP/budget-dist/"* "Оля/downloads/"
+          (cd "Оля/downloads" && sha256sum *.apk *.exe > SHA256SUMS.txt)
+          git add "Оля/downloads"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Moy Budget installers in Оля [skip ci]"
+            git push origin HEAD:main
+          fi
