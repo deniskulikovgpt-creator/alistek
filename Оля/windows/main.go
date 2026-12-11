@@ -40,11 +40,11 @@ func main() {
  if err != nil {
   c:=http.Client{Timeout:2*time.Second}
   r,e:=c.Get(home+"__budget_status")
-  if e==nil { r.Body.Close(); if r.Header.Get("X-Moy-Budget")=="5.1" { _=open(); return } }
+  if e==nil { r.Body.Close(); if r.Header.Get("X-Moy-Budget")=="5.2" { _=open(); return } }
   fmt.Println("Port 18736 is busy. Close the previous Moy Budget window and its console, then restart.");fmt.Scanln();return
  }
  mux:=http.NewServeMux()
- mux.HandleFunc("/__budget_status",func(w http.ResponseWriter,r *http.Request){w.Header().Set("X-Moy-Budget","5.1");w.WriteHeader(http.StatusNoContent)})
+ mux.HandleFunc("/__budget_status",func(w http.ResponseWriter,r *http.Request){w.Header().Set("X-Moy-Budget","5.2");w.WriteHeader(http.StatusNoContent)})
  mux.HandleFunc("/public-json",func(w http.ResponseWriter,r *http.Request){
   if r.Host!=address||r.Method!="GET"||r.Header.Get("Sec-Fetch-Site")=="cross-site" {http.Error(w,"Forbidden",403);return}
   target:=r.URL.Query().Get("url")
@@ -55,7 +55,7 @@ func main() {
   if !allowed {http.Error(w,"Forbidden host",403);return}
   client:=http.Client{Timeout:14*time.Second,CheckRedirect:func(req *http.Request,via []*http.Request)error{return http.ErrUseLastResponse}}
   req,e:=http.NewRequestWithContext(r.Context(),"GET",u.String(),nil);if e!=nil{http.Error(w,"Invalid request",400);return}
-  req.Header.Set("User-Agent","MoyBudget/5.1 (+https://github.com/deniskulikovgpt-creator/alistek)")
+  req.Header.Set("User-Agent","MoyBudget/5.2 (+https://github.com/deniskulikovgpt-creator/alistek)")
   req.Header.Set("Accept","application/json")
   resp,e:=client.Do(req);if e!=nil{http.Error(w,"Map service unavailable",502);return};defer resp.Body.Close()
   if resp.StatusCode<200||resp.StatusCode>=300{http.Error(w,"Remote service unavailable",resp.StatusCode);return}
@@ -70,7 +70,7 @@ func main() {
   handler.ServeHTTP(w,r)
  })
  s:=&http.Server{Handler:mux,ReadHeaderTimeout:5*time.Second}
- fmt.Println("Moy Budget 5.1:",home," - keep this window open.")
+ fmt.Println("Moy Budget 5.2:",home," - keep this window open.")
  go func(){if err:=open();err!=nil{fmt.Println("Open in your browser:",home)}}()
  if err:=s.Serve(l);err!=nil{fmt.Println(err);fmt.Scanln()}
 }

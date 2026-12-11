@@ -10,6 +10,7 @@ on:
       - 'Оля/sw.js'
       - 'Оля/manifest.webmanifest'
       - 'Оля/test-ui.cjs'
+      - 'Оля/prepare-photos.cjs'
       - '.github/workflows/moy-budget-android.yml'
 permissions:
   contents: write
@@ -29,6 +30,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Prepare licensed food photographs
+        timeout-minutes: 5
+        run: node 'Оля/prepare-photos.cjs'
       - name: Syntax check and browser UI tests
         shell: bash
         run: |
@@ -56,29 +60,30 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/budget-dist" "Оля/windows/web"
-          cp "Оля/android/OUTPUT/MoyBudget-5.1-Android.apk" "$RUNNER_TEMP/budget-dist/"
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$RUNNER_TEMP/budget-dist/MoyBudget-5.1-Android.apk"
-          cp Оля/{index.html,manifest.webmanifest,sw.js,icon192.png,icon512.png} "Оля/windows/web/"
-          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/budget-dist/MoyBudget-5.1-Windows.exe" "Оля/windows/main.go"
+          cp "Оля/android/OUTPUT/MoyBudget-5.2-Android.apk" "$RUNNER_TEMP/budget-dist/"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$RUNNER_TEMP/budget-dist/MoyBudget-5.2-Android.apk"
+          cp Оля/{index.html,manifest.webmanifest,sw.js,icon192.png,icon512.png,dish-photos.json} "Оля/windows/web/"
+          if [ -d 'Оля/dish-photos' ]; then cp -r 'Оля/dish-photos' 'Оля/windows/web/'; fi
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/budget-dist/MoyBudget-5.2-Windows.exe" "Оля/windows/main.go"
           rm -r "Оля/windows/web"
           file "$RUNNER_TEMP/budget-dist/"*
       - uses: actions/upload-artifact@v4
         with:
-          name: MoyBudget-5.1-installers
+          name: MoyBudget-5.2-installers
           path: ${{ runner.temp }}/budget-dist
           if-no-files-found: error
       - name: Publish installers in Оля
         shell: bash
         run: |
           set -euo pipefail
-          git pull --ff-only origin main
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
           mkdir -p "Оля/downloads"
           cp "$RUNNER_TEMP/budget-dist/"* "Оля/downloads/"
-          (cd "Оля/downloads" && sha256sum *5.1*.apk *5.1*.exe > SHA256SUMS-5.1.txt)
-          git add "Оля/downloads"
+          (cd "Оля/downloads" && sha256sum *5.2*.apk *5.2*.exe > SHA256SUMS-5.2.txt)
+          git add "Оля/downloads" "Оля/dish-photos.json" "Оля/dish-photos"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --cached --quiet; then
-            git commit -m "Publish verified Moy Budget 5.1 installers [skip ci]"
+            git commit -m "Publish verified Moy Budget 5.2 installers [skip ci]"
             git push origin HEAD:main
           fi
