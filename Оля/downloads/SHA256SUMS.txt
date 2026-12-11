@@ -1,0 +1,2 @@
+5d2b99e0e45a6237b19169ac6258a2a588d8eac32c8dd56c9e76aa1f1095a22f  MoyBudget-5.0-Android.apk
+d320525364d73caad4d85a6010502de04ccbe525628491f36c84d13eb02b9da1  MoyBudget-5.0-Windows.exe
