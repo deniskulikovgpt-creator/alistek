@@ -1,0 +1,95 @@
+{
+  "content": [
+    {
+      "widgetName": "raShowcase",
+      "type": "roll",
+      "blocks": [
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/block_01.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/mobile_01.jpg",
+            "alt": "Заглушки для труб и профиля",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "width": 1440,
+            "height": 720,
+            "widthMobile": 1000,
+            "heightMobile": 1000
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/block_02.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/mobile_02.jpg",
+            "alt": "Формы и размеры",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "width": 1440,
+            "height": 720,
+            "widthMobile": 1000,
+            "heightMobile": 1000
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/block_03.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/mobile_03.jpg",
+            "alt": "Внутренние и наружные заглушки",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "width": 1440,
+            "height": 720,
+            "widthMobile": 1000,
+            "heightMobile": 1000
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/block_04.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/mobile_04.jpg",
+            "alt": "Сферы применения",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "width": 1440,
+            "height": 720,
+            "widthMobile": 1000,
+            "heightMobile": 1000
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/block_05.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/mobile_05.jpg",
+            "alt": "Как подобрать размер",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "width": 1440,
+            "height": 720,
+            "widthMobile": 1000,
+            "heightMobile": 1000
+          }
+        },
+        {
+          "imgLink": "",
+          "img": {
+            "src": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/block_06.jpg",
+            "srcMobile": "https://raw.githubusercontent.com/deniskulikovgpt-creator/alistek/main/plastic-plugs-teal/ozon/v3/mobile_06.jpg",
+            "alt": "Как установить заглушку",
+            "position": "width_full",
+            "positionMobile": "width_full",
+            "width": 1440,
+            "height": 720,
+            "widthMobile": 1000,
+            "heightMobile": 1000
+          }
+        }
+      ]
+    }
+  ],
+  "version": 0.3
+}
